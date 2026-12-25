@@ -558,10 +558,10 @@ impl Sim {
         };
         m.pinned_pm = pm(m.pinned_ticks, a.samples, 0);
         m.heal_rate_pm = pm(m.gaps_healed, m.gaps_opened, 1000);
-        m.mean_heal_ticks_x10 = if c.gaps_healed == 0 { 0 } else { c.heal_ticks * 10 / c.gaps_healed };
+        m.mean_heal_ticks_x10 = (c.heal_ticks * 10).checked_div(c.gaps_healed).unwrap_or(0);
         m.fresh_pm = pm(a.fresh, a.samples, 0);
-        m.mean_staleness_x100 = if a.samples == 0 { 0 } else { a.stale_sum * 100 / a.samples };
-        m.mean_pos_error_x100 = if a.err_n == 0 { 0 } else { a.err_sum * 100 / a.err_n };
+        m.mean_staleness_x100 = (a.stale_sum * 100).checked_div(a.samples).unwrap_or(0);
+        m.mean_pos_error_x100 = (a.err_sum * 100).checked_div(a.err_n).unwrap_or(0);
         // score: 45% freshness, 30% gap healing, 25% (1 - pinned fraction); out of 10000
         m.score = (450 * m.fresh_pm + 300 * m.heal_rate_pm + 250 * (1000 - m.pinned_pm)) / 100;
         m
