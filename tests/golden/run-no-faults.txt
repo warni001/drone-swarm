@@ -1,0 +1,56 @@
+TIMELINE  seed=1  ticks=600  1 col = 6 tick(s)
+      0         60        120       180       240       300       360       420       480       540       
+inv 01 RTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                                                                                                           
+inv 02 RRTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                                                                                                           
+inv 03 RTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                                                                                                           
+inv 04 RRTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                                                                                                           
+inv 05 RTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                                                                                                           
+inv 06 RRTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                                                                                                           
+legend  states: T tracking  D degraded  R resync  H pinned(hard down)  E pinned(equivocation)
+        marks : ! integrity fault  L loss of reception  B reboot  ^ epoch accepted  g gap  x blocks invalidated
+
+BEARER FAULTS
+VHF   ····································································································
+UHF   ····································································································
+SAT   ····································································································
+legend  X blackhole  e equivocate  c corrupt  t throttle  d drop  D delay  r reorder  2 duplicate
+
+STATE TRANSITIONS
+inv 01 [ 1] t6 RSY>TRK (recovered)
+inv 02 [ 1] t7 RSY>TRK (recovered)
+inv 03 [ 1] t6 RSY>TRK (recovered)
+inv 04 [ 1] t7 RSY>TRK (recovered)
+inv 05 [ 1] t6 RSY>TRK (recovered)
+inv 06 [ 1] t7 RSY>TRK (recovered)
+
+METRICS
+ticks                   600
+invaders                6
+lor_events              0
+pinned_duration_ticks   0
+  hard_down             0
+  equivocation          0
+pinned_fraction         0.0%
+gaps_opened             0
+gaps_healed             0
+heal_rate               100.0%
+mean_heal_ticks         0.0
+blocks_invalidated      0
+integrity_faults        0
+epoch_transitions       0
+freshness               99.8%
+mean_staleness_ticks    3.55
+mean_pos_error          65.80
+state_ticks             tracking=3561 degraded=0 pinned=0 resync=39
+frames_sent             7569
+frames_delivered        7401
+silent_drops            1
+dups_merged             3491
+score                   9991 / 10000  grade S
+log_hash                6140716c  (30 events)

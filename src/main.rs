@@ -3,7 +3,7 @@
 //! ```text
 //! ibrief run   [--seed N] [--ticks N] [--invaders N] [--faults FILE | --no-faults | --intensity 1..3]
 //!              [--hysteresis N] [--gap-window N] [--block-len N] [--no-operator]
-//!              [--events] [--events-file FILE] [--no-timeline] [--no-metrics] [--color] [--width N]
+//!              [--events] [--events-file FILE] [--out FILE] [--no-timeline] [--no-metrics] [--color] [--width N]
 //! ibrief gen   [--seed N] [--ticks N] [--invaders N] [--intensity 1..3]    print a generated schedule
 //! ibrief help
 //! ```
@@ -29,6 +29,7 @@ fn usage() {
          --no-operator     disable the automatic operator (snapshot/resync requests)\n  \
          --events          print the full event log\n  \
          --events-file F   write the event log to F\n  \
+         --out F           also write the full stdout output to F (golden/e2e capture)\n  \
          --no-timeline / --no-metrics   suppress sections\n  \
          --color           ANSI colour timeline\n  \
          --width N         timeline width in columns               [default 100]"
@@ -48,6 +49,7 @@ struct Opts {
     auto_operator: bool,
     events: bool,
     events_file: Option<String>,
+    out_file: Option<String>,
     timeline: bool,
     metrics: bool,
     color: bool,
@@ -68,6 +70,7 @@ fn parse(args: &[String]) -> Result<Opts, String> {
         auto_operator: true,
         events: false,
         events_file: None,
+        out_file: None,
         timeline: true,
         metrics: true,
         color: false,
@@ -93,6 +96,7 @@ fn parse(args: &[String]) -> Result<Opts, String> {
             "--no-operator" => o.auto_operator = false,
             "--events" => o.events = true,
             "--events-file" => o.events_file = Some(val(a)?),
+            "--out" => o.out_file = Some(val(a)?),
             "--no-timeline" => o.timeline = false,
             "--no-metrics" => o.metrics = false,
             "--color" => o.color = true,
@@ -176,24 +180,39 @@ fn main() -> ExitCode {
                 }
             };
             let report = sim::run(cfg, sch);
-            if opts.events {
-                print!("{}", report.event_log());
-                println!();
-            }
             if let Some(p) = &opts.events_file {
                 if let Err(e) = std::fs::write(p, report.event_log()) {
                     eprintln!("error: cannot write {p}: {e}");
                     return ExitCode::from(1);
                 }
             }
+            // Build stdout once so --out preserves exactly what the terminal shows.
+            let mut out = String::new();
+            if opts.events {
+                out.push_str(&report.event_log());
+                out.push('\n');
+            }
             if opts.timeline {
-                println!("{}", timeline::render(&report, opts.width, opts.color));
+                out.push_str(&timeline::render(&report, opts.width, opts.color));
+                out.push('\n');
             }
             if opts.metrics {
-                println!("METRICS");
-                print!("{}", report.metrics.render());
+                out.push_str("METRICS\n");
+                out.push_str(&report.metrics.render());
             }
-            println!("{:<24}{:08x}  ({} events)", "log_hash", report.log_hash, report.events.len());
+            out.push_str(&format!(
+                "{:<24}{:08x}  ({} events)\n",
+                "log_hash",
+                report.log_hash,
+                report.events.len()
+            ));
+            print!("{out}");
+            if let Some(p) = &opts.out_file {
+                if let Err(e) = std::fs::write(p, &out) {
+                    eprintln!("error: cannot write {p}: {e}");
+                    return ExitCode::from(1);
+                }
+            }
             ExitCode::SUCCESS
         }
         _ => {

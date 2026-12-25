@@ -1,0 +1,56 @@
+TIMELINE  seed=1  ticks=600  1 col = 6 tick(s)
+      0         60        120       180       240       300       360       420       480       540       
+inv 01 RTTTTTTTTTTTTTTTTTTTTEEERTTTTTTTTTTTTTDHHHDDTTTTEEERTTTTTTEEEEEEEEEETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+            g               !                xL        !         !  !  !                                   
+inv 02 RRTTTTTTTTTTTTTTTTEEEEEERTTTTTTTTTTTTTDHHHDDTTEEEERTTTTTTTEEEREEERTEEERTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+            g  g         !  !                xL      !          g!   !    !                                
+inv 03 RTTTTTTTTTTTTTTTTTEEEETTTTTTTTTTTTTTTTDHHHDTTTTEEEERTTTTTTEEEEEEEEEEEETTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                         !                   xL       !          !   !   !                                 
+inv 04 RRTTTTTTTTTTTTTTTTTTEEEERTTTTTTTTTTTTTDHHHDDTTTTEEERTTRRTTTEEEERTTEEERTTDDDTTTTTTTTTTTTTTTTTTTTTTTTT
+                           !                 xL        !     B    !!     !     x                           
+inv 05 RTTTTTTTTTTTTTTTTTEEEEEEETTTTTTTTTTTTTDHHHDDDDTTTEEERTTTTTTTEEEEEEETTTDDDTTTTTDDDTTTTTTTTTTTTTTTTTTT
+                         !  !       g        xL  gx     !          !  !      x       x                     
+inv 06 RRTTTTTTTTTTTTTTTTEEEERTTTTTTTTTTTTTTTDHHHDDTTEEEERTTTTTTTEEEERTTEEERTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+               g         !                   xL      !           !      !         g                        
+legend  states: T tracking  D degraded  R resync  H pinned(hard down)  E pinned(equivocation)
+        marks : ! integrity fault  L loss of reception  B reboot  ^ epoch accepted  g gap  x blocks invalidated
+
+BEARER FAULTS
+VHF   ··DDDDDDDD········eeeee··············XXXXX····eeee··················································
+UHF   ···································ttXXXXX················eeeeeeeeee·DDDDDDDDDD·····················
+SAT   ·····································XXXXX222XXXXXXXXXXXX·ccccccccDDDDDDDDDDDD···········22222222···
+legend  X blackhole  e equivocate  c corrupt  t throttle  d drop  D delay  r reorder  2 duplicate
+
+STATE TRANSITIONS
+inv 01 [18] t6 RSY>TRK (recovered) | t126 TRK>PIN (equivocation) | t141 PIN>RSY (resync_snapshot) | t146 RSY>TRK (recovered) | t232 TRK>DEG (block_incomplete) | t238 DEG>PIN (hard_down) | t252 PIN>DEG (bearer_restored) | t260 DEG>TRK (recovered)  … +10 more
+inv 02 [22] t7 RSY>TRK (recovered) | t109 TRK>PIN (equivocation) | t123 PIN>RSY (resync_snapshot) | t127 RSY>PIN (equivocation) | t142 PIN>RSY (resync_snapshot) | t147 RSY>TRK (recovered) | t233 TRK>DEG (block_incomplete) | t238 DEG>PIN (hard_down)  … +14 more
+inv 03 [20] t6 RSY>TRK (recovered) | t112 TRK>PIN (equivocation) | t127 PIN>RSY (resync_snapshot) | t132 RSY>TRK (recovered) | t232 TRK>DEG (block_incomplete) | t238 DEG>PIN (hard_down) | t252 PIN>DEG (bearer_restored) | t258 DEG>TRK (recovered)  … +12 more
+inv 04 [23] t7 RSY>TRK (recovered) | t125 TRK>PIN (equivocation) | t142 PIN>RSY (resync_snapshot) | t147 RSY>TRK (recovered) | t233 TRK>DEG (block_incomplete) | t238 DEG>PIN (hard_down) | t251 PIN>DEG (bearer_restored) | t261 DEG>TRK (recovered)  … +15 more
+inv 05 [22] t6 RSY>TRK (recovered) | t112 TRK>PIN (equivocation) | t127 PIN>RSY (resync_snapshot) | t130 RSY>PIN (equivocation) | t145 PIN>RSY (resync_snapshot) | t150 RSY>TRK (recovered) | t230 TRK>DEG (block_incomplete) | t238 DEG>PIN (hard_down)  … +14 more
+inv 06 [17] t7 RSY>TRK (recovered) | t113 TRK>PIN (equivocation) | t128 PIN>RSY (resync_snapshot) | t133 RSY>TRK (recovered) | t233 TRK>DEG (block_incomplete) | t238 DEG>PIN (hard_down) | t251 PIN>DEG (bearer_restored) | t259 DEG>TRK (recovered)  … +9 more
+
+METRICS
+ticks                   600
+invaders                6
+lor_events              6
+pinned_duration_ticks   523
+  hard_down             80
+  equivocation          443
+pinned_fraction         14.5%
+gaps_opened             17
+gaps_healed             17
+heal_rate               100.0%
+mean_heal_ticks         11.0
+blocks_invalidated      13
+integrity_faults        30
+epoch_transitions       1
+freshness               90.9%
+mean_staleness_ticks    5.35
+mean_pos_error          99.66
+state_ticks             tracking=2752 degraded=140 pinned=523 resync=185
+frames_sent             7695
+frames_delivered        7086
+silent_drops            848
+dups_merged             2802
+score                   9228 / 10000  grade S
+log_hash                ac82766e  (382 events)
