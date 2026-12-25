@@ -1,0 +1,27 @@
+# Hand-written 600-tick campaign: every fault kind, a fleet-wide outage, a reboot.
+#   ibrief run --seed 7 --faults examples/campaign.faults --events
+#
+# fault <start>..<end> <bearer> <kind> [params]     (end is exclusive)
+# reboot <tick> <invader>
+# cmd <tick> snapshot|resync <invader>
+
+fault  20..80   0 drop 40
+fault  40..110  1 delay 6
+fault  60..120  2 reorder 40 4
+fault 100..150  1 dup 50
+fault 130..190  0 corrupt 35
+fault 160..200  2 throttle 1
+
+# fleet-wide outage: all three bearers blackholed -> every stream hard-down (LOR)
+fault 220..262  0 blackhole
+fault 220..262  1 blackhole
+fault 220..262  2 blackhole
+
+# compromised origin forges same-seq / different-payload twins on UHF -> integrity pin
+fault 300..330  1 equivocate 25
+
+# invader 3 reboots: new epoch, only an authenticated SNAPSHOT+resync can move the stream
+reboot 360 3
+
+fault 400..450  2 blackhole
+cmd   470 snapshot 2
