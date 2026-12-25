@@ -331,15 +331,15 @@ fn incomplete_block_with_nothing_following_is_invalidated() {
 fn hard_down_pins_and_freezes_state() {
     forall(40, |case, r| {
         let mut rig = Rig::new(3);
-        let mut seq = rig.establish();
-        // steady traffic on all bearers for a while
-        for _ in 0..(10 + r.below(20)) {
+        let start = rig.establish();
+        let n = 10 + r.below(20);
+        for seq in start..start + n {
             for b in 0..3 {
                 rig.send(b, &state(seq, Marker::None, 1, rig.now));
             }
-            seq += 1;
             rig.tick_once();
         }
+        let mut seq = start + n;
         assert_eq!(rig.s().state, StreamState::Tracking);
         let last_heard = rig.now - 1;
         let frozen = (rig.s().pos, rig.s().emitted_seq, rig.arb.log.trace.len());
@@ -450,10 +450,10 @@ fn stale_snapshot_is_silent_drop() {
         // short equivocation memory so old seqs are "unknown": a stale snapshot must then be a pure drop
         let mut rig = Rig::new(3);
         rig.arb.cfg.history = 4;
-        let mut seq = rig.establish();
-        for _ in 0..(10 + r.below(20)) {
+        let start = rig.establish();
+        let n = 10 + r.below(20);
+        for seq in start..start + n {
             rig.send(0, &state(seq, Marker::None, 1, rig.now));
-            seq += 1;
             rig.tick_once();
         }
         let emitted = rig.s().emitted_seq;
@@ -553,7 +553,7 @@ fn no_flapping_under_random_faults() {
         let sch = Schedule::generate(seed, 500, 3, cfg.invaders, 2);
         let mut sim = sim::Sim::new(cfg, sch);
         let mut applied_at_entry: Vec<Option<u64>> = vec![None; 6];
-        let mut prev = vec![StreamState::Resync; 6];
+        let mut prev = [StreamState::Resync; 6];
         while !sim.done() {
             sim.step();
             for i in 0..6 {
@@ -688,7 +688,7 @@ fn invalid_frames_are_dropped_uniformly_and_silently() {
         invalid.push(rig.keys.encode(&wrong_epoch).to_vec());
         for (k, b) in invalid.iter().enumerate() {
             let before = rig.arb.log.c.silent_drops;
-            rig.arb.ingest(rig.now, (k % 3) as usize, b);
+            rig.arb.ingest(rig.now, k % 3, b);
             assert_eq!(rig.arb.log.c.silent_drops, before + 1, "case {case} item {k}: not counted as uniform drop");
         }
         assert_eq!(rig.arb.digest(), digest, "case {case}: invalid frames changed arbitrator state");
