@@ -1,0 +1,30 @@
+fault 15..32 2 throttle 2
+fault 33..80 2 equivocate 29
+fault 60..109 0 reorder 60 5
+fault 107..145 1 reorder 54 4
+fault 124..173 0 throttle 2
+fault 128..176 0 equivocate 27
+fault 144..200 1 throttle 2
+fault 174..235 2 reorder 37 4
+fault 187..221 2 blackhole
+fault 207..225 1 delay 5
+fault 208..270 0 dup 30
+fault 239..259 1 reorder 46 2
+fault 248..283 0 blackhole
+fault 248..283 1 blackhole
+fault 248..283 2 blackhole
+fault 264..318 0 dup 22
+fault 316..336 0 dup 52
+fault 325..357 2 reorder 21 5
+fault 338..401 1 delay 7
+fault 353..385 2 drop 31
+fault 381..405 1 throttle 2
+fault 423..491 1 blackhole
+fault 431..454 0 throttle 2
+fault 438..482 1 blackhole
+fault 442..510 2 reorder 55 2
+fault 451..512 0 equivocate 14
+fault 495..520 2 drop 66
+fault 510..538 0 reorder 24 4
+fault 518..570 2 reorder 31 6
+reboot 343 5

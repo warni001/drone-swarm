@@ -1,0 +1,382 @@
+t=000001 inv=01 EPOCH_ACCEPTED none->5a8b58d1
+t=000001 inv=02 EPOCH_ACCEPTED none->2613248a
+t=000001 inv=03 EPOCH_ACCEPTED none->137347a0
+t=000001 inv=04 EPOCH_ACCEPTED none->485bd8db
+t=000001 inv=05 EPOCH_ACCEPTED none->03848b63
+t=000001 inv=06 EPOCH_ACCEPTED none->c87d8975
+t=000001 inv=01 BEARER 0 LIVE
+t=000001 inv=02 BEARER 0 LIVE
+t=000001 inv=03 BEARER 0 LIVE
+t=000001 inv=04 BEARER 0 LIVE
+t=000001 inv=05 BEARER 0 LIVE
+t=000001 inv=06 BEARER 0 LIVE
+t=000002 inv=01 BEARER 1 LIVE
+t=000002 inv=02 BEARER 1 LIVE
+t=000002 inv=03 BEARER 1 LIVE
+t=000002 inv=04 BEARER 1 LIVE
+t=000002 inv=05 BEARER 1 LIVE
+t=000002 inv=06 BEARER 1 LIVE
+t=000004 inv=01 BEARER 2 LIVE
+t=000004 inv=02 BEARER 2 LIVE
+t=000004 inv=03 BEARER 2 LIVE
+t=000004 inv=04 BEARER 2 LIVE
+t=000004 inv=05 BEARER 2 LIVE
+t=000004 inv=06 BEARER 2 LIVE
+t=000006 inv=01 TRANSITION RESYNC->TRACKING cause=recovered
+t=000006 inv=03 TRANSITION RESYNC->TRACKING cause=recovered
+t=000006 inv=05 TRANSITION RESYNC->TRACKING cause=recovered
+t=000007 inv=02 TRANSITION RESYNC->TRACKING cause=recovered
+t=000007 inv=04 TRANSITION RESYNC->TRACKING cause=recovered
+t=000007 inv=06 TRANSITION RESYNC->TRACKING cause=recovered
+t=000020 inv=00 FAULT_START bearer=0 drop(40%)
+t=000040 inv=00 FAULT_START bearer=1 delay(6t)
+t=000045 inv=02 GAP_OPENED expected=21 got=21
+t=000045 inv=06 GAP_OPENED expected=21 got=21
+t=000046 inv=03 GAP_OPENED expected=21 got=21
+t=000046 inv=02 GAP_HEALED by=fill after=1
+t=000046 inv=06 GAP_HEALED by=fill after=1
+t=000047 inv=03 GAP_HEALED by=fill after=1
+t=000048 inv=05 GAP_OPENED expected=24 got=25
+t=000050 inv=01 GAP_OPENED expected=24 got=24
+t=000051 inv=06 GAP_OPENED expected=24 got=24
+t=000051 inv=01 GAP_HEALED by=fill after=1
+t=000052 inv=06 GAP_HEALED by=fill after=1
+t=000053 inv=05 GAP_HEALED by=fill after=5
+t=000054 inv=03 GAP_OPENED expected=27 got=28
+t=000055 inv=04 GAP_OPENED expected=27 got=28
+t=000056 inv=03 GAP_HEALED by=fill after=2
+t=000056 inv=05 GAP_OPENED expected=27 got=27
+t=000057 inv=04 GAP_HEALED by=fill after=2
+t=000057 inv=05 GAP_HEALED by=fill after=1
+t=000059 inv=02 GAP_OPENED expected=27 got=27
+t=000060 inv=00 FAULT_START bearer=2 reorder(40%,w4)
+t=000060 inv=05 GAP_OPENED expected=30 got=31
+t=000060 inv=02 GAP_HEALED by=fill after=1
+t=000061 inv=04 GAP_OPENED expected=30 got=31
+t=000062 inv=01 GAP_OPENED expected=30 got=30
+t=000062 inv=05 GAP_HEALED by=fill after=2
+t=000063 inv=04 GAP_HEALED by=fill after=2
+t=000063 inv=01 GAP_HEALED by=fill after=1
+t=000068 inv=01 GAP_OPENED expected=34 got=35
+t=000069 inv=04 GAP_OPENED expected=34 got=35
+t=000070 inv=03 GAP_OPENED expected=34 got=34
+t=000071 inv=06 GAP_OPENED expected=34 got=34
+t=000071 inv=03 GAP_HEALED by=fill after=1
+t=000073 inv=01 GAP_HEALED by=fill after=5
+t=000074 inv=01 GAP_OPENED expected=37 got=38
+t=000074 inv=06 GAP_HEALED by=fill after=3
+t=000075 inv=02 GAP_OPENED expected=34 got=34
+t=000075 inv=02 BLOCKS_INVALIDATED blocks=1 frames=2
+t=000075 inv=02 TRANSITION TRACKING->DEGRADED cause=block_incomplete
+t=000076 inv=01 GAP_HEALED by=fill after=2
+t=000076 inv=03 GAP_OPENED expected=37 got=37
+t=000076 inv=05 GAP_OPENED expected=37 got=37
+t=000077 inv=03 GAP_HEALED by=fill after=1
+t=000077 inv=05 GAP_HEALED by=fill after=1
+t=000077 inv=04 BLOCKS_INVALIDATED blocks=2 frames=5
+t=000077 inv=04 TRANSITION TRACKING->DEGRADED cause=gap_expired
+t=000080 inv=00 FAULT_END bearer=0 drop(40%)
+t=000080 inv=05 GAP_OPENED expected=40 got=41
+t=000081 inv=06 GAP_OPENED expected=40 got=41
+t=000082 inv=02 COMMAND request_snapshot by=auto
+t=000082 inv=03 GAP_OPENED expected=40 got=40
+t=000082 inv=05 GAP_HEALED by=fill after=2
+t=000083 inv=06 GAP_HEALED by=fill after=2
+t=000084 inv=04 COMMAND request_snapshot by=auto
+t=000084 inv=02 GAP_HEALED by=snapshot after=9
+t=000085 inv=04 GAP_HEALED by=snapshot after=16
+t=000086 inv=05 GAP_OPENED expected=43 got=44
+t=000086 inv=03 GAP_HEALED by=fill after=4
+t=000089 inv=02 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000091 inv=04 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000091 inv=05 GAP_HEALED by=fill after=5
+t=000100 inv=00 FAULT_START bearer=1 dup(50%)
+t=000110 inv=00 FAULT_END bearer=1 delay(6t)
+t=000120 inv=00 FAULT_END bearer=2 reorder(40%,w4)
+t=000130 inv=00 FAULT_START bearer=0 corrupt(35%)
+t=000149 inv=02 GAP_OPENED expected=75 got=76
+t=000150 inv=00 FAULT_END bearer=1 dup(50%)
+t=000150 inv=02 GAP_HEALED by=snapshot after=1
+t=000156 inv=06 GAP_OPENED expected=75 got=75
+t=000156 inv=06 GAP_HEALED by=fill after=0
+t=000158 inv=03 GAP_OPENED expected=78 got=78
+t=000159 inv=06 GAP_OPENED expected=78 got=78
+t=000159 inv=03 GAP_HEALED by=fill after=1
+t=000160 inv=00 FAULT_START bearer=2 throttle(1/t)
+t=000161 inv=06 GAP_HEALED by=snapshot after=2
+t=000169 inv=03 GAP_OPENED expected=82 got=82
+t=000170 inv=03 BLOCKS_INVALIDATED blocks=2 frames=3
+t=000170 inv=03 TRANSITION TRACKING->DEGRADED cause=gap_expired
+t=000173 inv=06 GAP_OPENED expected=85 got=85
+t=000175 inv=04 BEARER 2 DOWN
+t=000177 inv=03 COMMAND request_snapshot by=auto
+t=000177 inv=06 BEARER 2 DOWN
+t=000178 inv=01 BEARER 2 DOWN
+t=000178 inv=06 BLOCKS_INVALIDATED blocks=2 frames=4
+t=000178 inv=06 TRANSITION TRACKING->DEGRADED cause=gap_expired
+t=000179 inv=03 GAP_HEALED by=snapshot after=10
+t=000181 inv=05 BEARER 2 DOWN
+t=000182 inv=02 BEARER 2 DOWN
+t=000183 inv=03 BEARER 2 DOWN
+t=000185 inv=06 COMMAND request_snapshot by=auto
+t=000185 inv=03 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000186 inv=06 GAP_HEALED by=snapshot after=13
+t=000186 inv=02 GAP_OPENED expected=92 got=92
+t=000190 inv=00 FAULT_END bearer=0 corrupt(35%)
+t=000190 inv=02 BLOCKS_INVALIDATED blocks=2 frames=4
+t=000190 inv=02 TRANSITION TRACKING->DEGRADED cause=gap_expired
+t=000191 inv=06 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000192 inv=03 GAP_OPENED expected=95 got=95
+t=000194 inv=03 BLOCKS_INVALIDATED blocks=2 frames=4
+t=000194 inv=03 TRANSITION TRACKING->DEGRADED cause=gap_expired
+t=000197 inv=02 COMMAND request_snapshot by=auto
+t=000198 inv=02 GAP_HEALED by=snapshot after=12
+t=000200 inv=00 FAULT_END bearer=2 throttle(1/t)
+t=000200 inv=01 BEARER 2 LIVE
+t=000200 inv=02 BEARER 2 LIVE
+t=000201 inv=03 COMMAND request_snapshot by=auto
+t=000201 inv=03 BEARER 2 LIVE
+t=000201 inv=05 BEARER 2 LIVE
+t=000202 inv=04 BEARER 2 LIVE
+t=000202 inv=06 BEARER 2 LIVE
+t=000203 inv=02 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000203 inv=03 GAP_HEALED by=snapshot after=11
+t=000208 inv=03 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000220 inv=00 FAULT_START bearer=0 blackhole
+t=000220 inv=00 FAULT_START bearer=1 blackhole
+t=000220 inv=00 FAULT_START bearer=2 blackhole
+t=000224 inv=03 GAP_OPENED expected=111 got=111
+t=000224 inv=03 BLOCKS_INVALIDATED blocks=1 frames=2
+t=000224 inv=03 TRANSITION TRACKING->DEGRADED cause=block_incomplete
+t=000225 inv=02 GAP_OPENED expected=111 got=111
+t=000225 inv=02 BLOCKS_INVALIDATED blocks=1 frames=2
+t=000225 inv=02 TRANSITION TRACKING->DEGRADED cause=block_incomplete
+t=000226 inv=01 GAP_OPENED expected=110 got=110
+t=000226 inv=01 BLOCKS_INVALIDATED blocks=1 frames=1
+t=000226 inv=01 TRANSITION TRACKING->DEGRADED cause=block_incomplete
+t=000226 inv=05 GAP_OPENED expected=110 got=110
+t=000226 inv=05 BLOCKS_INVALIDATED blocks=1 frames=1
+t=000226 inv=05 TRANSITION TRACKING->DEGRADED cause=block_incomplete
+t=000227 inv=06 GAP_OPENED expected=111 got=111
+t=000227 inv=06 BLOCKS_INVALIDATED blocks=1 frames=1
+t=000227 inv=06 TRANSITION TRACKING->DEGRADED cause=block_incomplete
+t=000231 inv=03 COMMAND request_snapshot by=auto
+t=000231 inv=01 BEARER 0 DOWN
+t=000231 inv=02 BEARER 2 DOWN
+t=000231 inv=04 BEARER 1 DOWN
+t=000231 inv=04 BEARER 2 DOWN
+t=000231 inv=05 BEARER 0 DOWN
+t=000231 inv=06 BEARER 1 DOWN
+t=000231 inv=06 BEARER 2 DOWN
+t=000232 inv=02 COMMAND request_snapshot by=auto
+t=000232 inv=01 BEARER 1 DOWN
+t=000232 inv=01 BEARER 2 DOWN
+t=000232 inv=01 LOR_START
+t=000232 inv=01 TRANSITION DEGRADED->PINNED cause=hard_down
+t=000232 inv=02 BEARER 0 DOWN
+t=000232 inv=02 BEARER 1 DOWN
+t=000232 inv=02 LOR_START
+t=000232 inv=02 TRANSITION DEGRADED->PINNED cause=hard_down
+t=000232 inv=03 BEARER 0 DOWN
+t=000232 inv=03 BEARER 1 DOWN
+t=000232 inv=03 BEARER 2 DOWN
+t=000232 inv=03 LOR_START
+t=000232 inv=03 TRANSITION DEGRADED->PINNED cause=hard_down
+t=000232 inv=04 BEARER 0 DOWN
+t=000232 inv=04 LOR_START
+t=000232 inv=04 TRANSITION TRACKING->PINNED cause=hard_down
+t=000232 inv=05 BEARER 1 DOWN
+t=000232 inv=05 BEARER 2 DOWN
+t=000232 inv=05 LOR_START
+t=000232 inv=05 TRANSITION DEGRADED->PINNED cause=hard_down
+t=000232 inv=06 BEARER 0 DOWN
+t=000232 inv=06 LOR_START
+t=000232 inv=06 TRANSITION DEGRADED->PINNED cause=hard_down
+t=000233 inv=01 COMMAND request_snapshot by=auto
+t=000233 inv=05 COMMAND request_snapshot by=auto
+t=000234 inv=06 COMMAND request_snapshot by=auto
+t=000243 inv=03 COMMAND request_snapshot by=auto
+t=000244 inv=02 COMMAND request_snapshot by=auto
+t=000245 inv=01 COMMAND request_snapshot by=auto
+t=000245 inv=05 COMMAND request_snapshot by=auto
+t=000246 inv=06 COMMAND request_snapshot by=auto
+t=000255 inv=03 COMMAND request_snapshot by=auto
+t=000256 inv=02 COMMAND request_snapshot by=auto
+t=000257 inv=01 COMMAND request_snapshot by=auto
+t=000257 inv=05 COMMAND request_snapshot by=auto
+t=000258 inv=06 COMMAND request_snapshot by=auto
+t=000262 inv=00 FAULT_END bearer=0 blackhole
+t=000262 inv=00 FAULT_END bearer=1 blackhole
+t=000262 inv=00 FAULT_END bearer=2 blackhole
+t=000263 inv=02 LOR_END after=31
+t=000263 inv=02 TRANSITION PINNED->DEGRADED cause=bearer_restored
+t=000263 inv=04 LOR_END after=31
+t=000263 inv=04 TRANSITION PINNED->DEGRADED cause=bearer_restored
+t=000263 inv=04 GAP_OPENED expected=111 got=132
+t=000263 inv=06 LOR_END after=31
+t=000263 inv=06 TRANSITION PINNED->DEGRADED cause=bearer_restored
+t=000263 inv=02 BEARER 0 LIVE
+t=000263 inv=04 BEARER 0 LIVE
+t=000263 inv=06 BEARER 0 LIVE
+t=000264 inv=01 LOR_END after=32
+t=000264 inv=01 TRANSITION PINNED->DEGRADED cause=bearer_restored
+t=000264 inv=03 LOR_END after=32
+t=000264 inv=03 TRANSITION PINNED->DEGRADED cause=bearer_restored
+t=000264 inv=05 LOR_END after=32
+t=000264 inv=05 TRANSITION PINNED->DEGRADED cause=bearer_restored
+t=000264 inv=01 BEARER 0 LIVE
+t=000264 inv=02 BEARER 1 LIVE
+t=000264 inv=03 BEARER 0 LIVE
+t=000264 inv=04 BEARER 1 LIVE
+t=000264 inv=05 BEARER 0 LIVE
+t=000264 inv=06 BEARER 1 LIVE
+t=000265 inv=01 BEARER 1 LIVE
+t=000265 inv=03 BEARER 1 LIVE
+t=000265 inv=05 BEARER 1 LIVE
+t=000266 inv=02 BEARER 2 LIVE
+t=000266 inv=04 BEARER 2 LIVE
+t=000266 inv=06 BEARER 2 LIVE
+t=000267 inv=03 COMMAND request_snapshot by=auto
+t=000267 inv=01 BEARER 2 LIVE
+t=000267 inv=03 BEARER 2 LIVE
+t=000267 inv=05 BEARER 2 LIVE
+t=000268 inv=02 COMMAND request_snapshot by=auto
+t=000269 inv=01 COMMAND request_snapshot by=auto
+t=000269 inv=05 COMMAND request_snapshot by=auto
+t=000269 inv=03 GAP_HEALED by=snapshot after=45
+t=000270 inv=06 COMMAND request_snapshot by=auto
+t=000271 inv=04 BLOCKS_INVALIDATED blocks=2 frames=5
+t=000272 inv=02 GAP_HEALED by=snapshot after=47
+t=000272 inv=06 GAP_HEALED by=snapshot after=45
+t=000273 inv=01 GAP_HEALED by=snapshot after=47
+t=000273 inv=05 GAP_HEALED by=snapshot after=47
+t=000275 inv=03 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000277 inv=02 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000277 inv=04 GAP_HEALED by=snapshot after=14
+t=000277 inv=06 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000278 inv=01 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000278 inv=05 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000283 inv=04 TRANSITION DEGRADED->TRACKING cause=recovered
+t=000300 inv=00 FAULT_START bearer=1 equivocate(25%)
+t=000302 inv=04 INTEGRITY_FAULT equivocation epoch=485bd8db seq=151
+t=000302 inv=04 TRANSITION TRACKING->PINNED cause=equivocation
+t=000303 inv=01 INTEGRITY_FAULT equivocation epoch=5a8b58d1 seq=156
+t=000303 inv=01 TRANSITION TRACKING->PINNED cause=equivocation
+t=000305 inv=03 INTEGRITY_FAULT equivocation epoch=137347a0 seq=159
+t=000305 inv=03 TRANSITION TRACKING->PINNED cause=equivocation
+t=000310 inv=02 INTEGRITY_FAULT equivocation epoch=2613248a seq=161
+t=000310 inv=02 TRANSITION TRACKING->PINNED cause=equivocation
+t=000312 inv=06 INTEGRITY_FAULT equivocation epoch=c87d8975 seq=161
+t=000312 inv=06 TRANSITION TRACKING->PINNED cause=equivocation
+t=000315 inv=04 COMMAND request_resync by=auto
+t=000316 inv=01 COMMAND request_resync by=auto
+t=000316 inv=04 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000317 inv=01 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000318 inv=03 COMMAND request_resync by=auto
+t=000319 inv=03 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000319 inv=05 INTEGRITY_FAULT equivocation epoch=03848b63 seq=164
+t=000319 inv=05 TRANSITION TRACKING->PINNED cause=equivocation
+t=000321 inv=04 TRANSITION RESYNC->TRACKING cause=recovered
+t=000321 inv=01 INTEGRITY_FAULT equivocation epoch=5a8b58d1 seq=166
+t=000321 inv=01 TRANSITION RESYNC->PINNED cause=equivocation
+t=000321 inv=03 INTEGRITY_FAULT equivocation epoch=137347a0 seq=168
+t=000321 inv=03 TRANSITION RESYNC->PINNED cause=equivocation
+t=000323 inv=02 COMMAND request_resync by=auto
+t=000325 inv=06 COMMAND request_resync by=auto
+t=000326 inv=04 INTEGRITY_FAULT equivocation epoch=485bd8db seq=164
+t=000326 inv=04 TRANSITION TRACKING->PINNED cause=equivocation
+t=000328 inv=02 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000328 inv=06 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000330 inv=00 FAULT_END bearer=1 equivocate(25%)
+t=000332 inv=05 COMMAND request_resync by=auto
+t=000333 inv=02 TRANSITION RESYNC->TRACKING cause=recovered
+t=000333 inv=06 TRANSITION RESYNC->TRACKING cause=recovered
+t=000334 inv=01 COMMAND request_resync by=auto
+t=000334 inv=03 COMMAND request_resync by=auto
+t=000335 inv=01 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000335 inv=05 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000337 inv=03 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000339 inv=04 COMMAND request_resync by=auto
+t=000340 inv=01 TRANSITION RESYNC->TRACKING cause=recovered
+t=000340 inv=04 TRANSITION PINNED->RESYNC cause=resync_snapshot
+t=000340 inv=05 TRANSITION RESYNC->TRACKING cause=recovered
+t=000342 inv=03 TRANSITION RESYNC->TRACKING cause=recovered
+t=000345 inv=04 TRANSITION RESYNC->TRACKING cause=recovered
+t=000360 inv=03 REBOOT new_epoch=93a4c4f6
+t=000361 inv=03 EPOCH_ACCEPTED 137347a0->93a4c4f6
+t=000361 inv=03 TRANSITION TRACKING->RESYNC cause=epoch_transition
+t=000366 inv=03 TRANSITION RESYNC->TRACKING cause=recovered
+t=000400 inv=00 FAULT_START bearer=2 blackhole
+t=000411 inv=02 BEARER 2 DOWN
+t=000411 inv=04 BEARER 2 DOWN
+t=000411 inv=06 BEARER 2 DOWN
+t=000412 inv=01 BEARER 2 DOWN
+t=000412 inv=03 BEARER 2 DOWN
+t=000412 inv=05 BEARER 2 DOWN
+t=000450 inv=00 FAULT_END bearer=2 blackhole
+t=000454 inv=02 BEARER 2 LIVE
+t=000454 inv=04 BEARER 2 LIVE
+t=000454 inv=05 BEARER 2 LIVE
+t=000454 inv=06 BEARER 2 LIVE
+t=000455 inv=01 BEARER 2 LIVE
+t=000455 inv=03 BEARER 2 LIVE
+t=000470 inv=02 COMMAND request_snapshot by=operator
+t=000589 inv=06 GAP_OPENED expected=299 got=299
+t=000590 inv=06 GAP_HEALED by=fill after=1
+
+TIMELINE  seed=1  ticks=600  1 col = 6 tick(s)
+      0         60        120       180       240       300       360       420       480       540       
+inv 01 RTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTDHHHHHHDDDTTTEEEEEERTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+               g ggg                        xL           !  !                                              
+inv 02 RRTTTTTTTTTTDDDTTTTTTTTTTTTTTTTDDDTTTDHHHHHHDDDTTTTEEEERTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+              g g  x           g      x     xL            !                                                
+inv 03 RTTTTTTTTTTTTTTTTTTTTTTTTTTTDDDTDDDTTDHHHHHHDDTTTTEEEEEEETTTRTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+              g g ggg            g x   x    xL           !  !      B                                       
+inv 04 RRTTTTTTTTTTDDDDTTTTTTTTTTTTTTTTTTTTTTHHHHHHDDDDTTEEEREEERTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+                gggx                         L    g x    !   !                                             
+inv 05 RTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTDHHHHHHDDDTTTTTTEEERTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+               ggg ggg                      xL              !                                              
+inv 06 RRTTTTTTTTTTTTTTTTTTTTTTTTTTTDDDTTTTTDHHHHHHDDDTTTTTEEERTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+              gg  g g            g gx       xL             !                                             g 
+legend  states: T tracking  D degraded  R resync  H pinned(hard down)  E pinned(equivocation)
+        marks : ! integrity fault  L loss of reception  B reboot  ^ epoch accepted  g gap  x blocks invalidated
+
+BEARER FAULTS
+VHF   ···ddddddddddd·······ccccccccccc····XXXXXXXX························································
+UHF   ······DDDDDDDDDDDDD222222···········XXXXXXXX······eeeee·············································
+SAT   ··········rrrrrrrrrr······tttttttt··XXXXXXXX······················XXXXXXXXX·························
+legend  X blackhole  e equivocate  c corrupt  t throttle  d drop  D delay  r reorder  2 duplicate
+
+STATE TRANSITIONS
+inv 01 [10] t6 RSY>TRK (recovered) | t226 TRK>DEG (block_incomplete) | t232 DEG>PIN (hard_down) | t264 PIN>DEG (bearer_restored) | t278 DEG>TRK (recovered) | t303 TRK>PIN (equivocation) | t317 PIN>RSY (resync_snapshot) | t321 RSY>PIN (equivocation)  … +2 more
+inv 02 [12] t7 RSY>TRK (recovered) | t75 TRK>DEG (block_incomplete) | t89 DEG>TRK (recovered) | t190 TRK>DEG (gap_expired) | t203 DEG>TRK (recovered) | t225 TRK>DEG (block_incomplete) | t232 DEG>PIN (hard_down) | t263 PIN>DEG (bearer_restored)  … +4 more
+inv 03 [16] t6 RSY>TRK (recovered) | t170 TRK>DEG (gap_expired) | t185 DEG>TRK (recovered) | t194 TRK>DEG (gap_expired) | t208 DEG>TRK (recovered) | t224 TRK>DEG (block_incomplete) | t232 DEG>PIN (hard_down) | t264 PIN>DEG (bearer_restored)  … +8 more
+inv 04 [12] t7 RSY>TRK (recovered) | t77 TRK>DEG (gap_expired) | t91 DEG>TRK (recovered) | t232 TRK>PIN (hard_down) | t263 PIN>DEG (bearer_restored) | t283 DEG>TRK (recovered) | t302 TRK>PIN (equivocation) | t316 PIN>RSY (resync_snapshot)  … +4 more
+inv 05 [ 8] t6 RSY>TRK (recovered) | t226 TRK>DEG (block_incomplete) | t232 DEG>PIN (hard_down) | t264 PIN>DEG (bearer_restored) | t278 DEG>TRK (recovered) | t319 TRK>PIN (equivocation) | t335 PIN>RSY (resync_snapshot) | t340 RSY>TRK (recovered)
+inv 06 [10] t7 RSY>TRK (recovered) | t178 TRK>DEG (gap_expired) | t191 DEG>TRK (recovered) | t227 TRK>DEG (block_incomplete) | t232 DEG>PIN (hard_down) | t263 PIN>DEG (bearer_restored) | t277 DEG>TRK (recovered) | t312 TRK>PIN (equivocation)  … +2 more
+
+METRICS
+ticks                   600
+invaders                6
+lor_events              6
+pinned_duration_ticks   325
+  hard_down             189
+  equivocation          136
+pinned_fraction         9.0%
+gaps_opened             40
+gaps_healed             40
+heal_rate               100.0%
+mean_heal_ticks         9.2
+blocks_invalidated      18
+integrity_faults        9
+epoch_transitions       1
+freshness               89.7%
+mean_staleness_ticks    6.54
+mean_pos_error          112.42
+state_ticks             tracking=2988 degraded=202 pinned=325 resync=85
+frames_sent             7677
+frames_delivered        6583
+silent_drops            372
+dups_merged             2792
+score                   9311 / 10000  grade S
+log_hash                0aeec000  (325 events)
