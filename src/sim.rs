@@ -151,7 +151,7 @@ impl Invader {
             self.hb_seq += 1;
         }
         let on_state = t % cfg.state_period == (self.id as u32) % cfg.state_period;
-        let periodic = self.last_snap.map_or(true, |l| t - l >= cfg.snap_period);
+        let periodic = self.last_snap.is_none_or(|l| t - l >= cfg.snap_period);
         if self.block_pos == 0 && (self.snap_due || (on_state && periodic)) {
             let resync = self.resync_left > 0;
             if resync {
@@ -215,11 +215,7 @@ pub struct Metrics {
 }
 
 fn pm(num: u64, den: u64, empty: u64) -> u64 {
-    if den == 0 {
-        empty
-    } else {
-        num * 1000 / den
-    }
+    (num * 1000).checked_div(den).unwrap_or(empty)
 }
 
 fn pct1(v: u64) -> String {

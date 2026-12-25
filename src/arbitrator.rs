@@ -590,7 +590,7 @@ impl Stream {
         }
         let mut live = 0;
         for b in 0..self.live.len() {
-            let now = self.last_seen[b].map_or(false, |ls| t.saturating_sub(ls) <= cfg.liveness_timeout);
+            let now = self.last_seen[b].is_some_and(|ls| t.saturating_sub(ls) <= cfg.liveness_timeout);
             if now != self.live[b] {
                 self.live[b] = now;
                 log.ev(t, self.id, EventKind::BearerLive { bearer: b, live: now });
