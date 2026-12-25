@@ -339,7 +339,6 @@ fn hard_down_pins_and_freezes_state() {
             }
             rig.tick_once();
         }
-        let mut seq = start + n;
         assert_eq!(rig.s().state, StreamState::Tracking);
         let last_heard = rig.now - 1;
         let frozen = (rig.s().pos, rig.s().emitted_seq, rig.arb.log.trace.len());
