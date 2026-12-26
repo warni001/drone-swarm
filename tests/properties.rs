@@ -122,6 +122,20 @@ fn codec_roundtrip_and_tamper_detection() {
 }
 
 #[test]
+fn decode_is_panic_free_for_seeded_arbitrary_bytes() {
+    let keys = KeyTable::new(5);
+    let mut rng = Rng::derive(0xC0FFEE, 0xDEC0DE, 0);
+    for len in 0..=64 {
+        for _ in 0..100 {
+            let bytes: Vec<u8> = (0..len).map(|_| rng.next_u32() as u8).collect();
+            match keys.decode(&bytes) {
+                Ok(_) | Err(_) => {}
+            }
+        }
+    }
+}
+
+#[test]
 fn tag_depends_on_pre_shared_key_table() {
     let a = KeyTable::new(1);
     let b = KeyTable::new(2);
