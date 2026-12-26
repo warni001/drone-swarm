@@ -122,6 +122,58 @@ fn codec_roundtrip_and_tamper_detection() {
 }
 
 #[test]
+fn decode_is_panic_free_for_seeded_arbitrary_bytes() {
+    let keys = KeyTable::new(5);
+    let mut rng = Rng::derive(0xC0FFEE, 0xDEC0DE, 0);
+    for len in 0usize..=64 {
+        for iteration in 0..100 {
+            let mut bytes = Vec::with_capacity(len);
+            while bytes.len() < len {
+                let chunk = rng.next_u32().to_be_bytes();
+                let remaining = len - bytes.len();
+                bytes.extend_from_slice(&chunk[..remaining.min(chunk.len())]);
+            }
+            assert!(
+                keys.decode(&bytes).is_err(),
+                "decode accepted arbitrary bytes with length {len}, iteration {iteration}"
+            );
+        }
+    }
+}
+
+#[test]
+fn decode_rejects_seeded_frame_mutations() {
+    let keys = KeyTable::new(5);
+    let frame = state(42, Marker::None, 7, 11);
+    let original = keys.encode(&frame);
+    assert_eq!(keys.decode(&original), Ok(frame), "mutation source must be a valid frame");
+
+    let mut rng = Rng::derive(0xC0FFEE, 0xDEC0DE, 1);
+    for iteration in 0..1000 {
+        let mut mutated = original;
+        let mut selected = [false; FRAME_LEN];
+        let positions_to_mutate = 1 + rng.below(8) as usize;
+        for _ in 0..positions_to_mutate {
+            let position = loop {
+                let candidate = rng.below(FRAME_LEN as u32) as usize;
+                if !selected[candidate] {
+                    break candidate;
+                }
+            };
+            selected[position] = true;
+            mutated[position] = rng.next_u32().to_be_bytes()[0];
+        }
+        if mutated == original {
+            continue;
+        }
+        assert!(
+            keys.decode(&mutated).is_err(),
+            "decode accepted mutated frame at iteration {iteration}"
+        );
+    }
+}
+
+#[test]
 fn tag_depends_on_pre_shared_key_table() {
     let a = KeyTable::new(1);
     let b = KeyTable::new(2);
