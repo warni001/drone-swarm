@@ -184,6 +184,19 @@ impl Invader {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Availability {
+    pub available: u64,
+    pub unavailable: u64,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Oracle {
+    pub correct: Availability,
+    pub incorrect: Availability,
+    pub no_estimate: Availability,
+}
+
 /// Accumulated / reported metrics. Everything is an integer; `*_pm` are permille.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Metrics {
@@ -206,6 +219,7 @@ pub struct Metrics {
     pub mean_staleness_x100: u64,
     /// Mean absolute error over stream-ticks with state; None until the first observation.
     pub mean_pos_error_x100: Option<u64>,
+    pub oracle: Oracle,
     pub state_ticks: [u64; 5],
     pub frames_sent: u64,
     pub frames_delivered: u64,
@@ -249,6 +263,14 @@ impl Metrics {
                 None => "unavailable".into(),
             },
         );
+        kv("oracle_invader_ticks", format!("{:>12}{:>14}", "available", "unavailable"));
+        for (label, row) in [
+            ("  correct", self.oracle.correct),
+            ("  incorrect", self.oracle.incorrect),
+            ("  no_estimate", self.oracle.no_estimate),
+        ] {
+            kv(label, format!("{:>12}{:>14}", row.available, row.unavailable));
+        }
         kv(
             "state_ticks",
             format!(
@@ -301,6 +323,7 @@ impl Report {
 
 #[derive(Default)]
 struct Acc {
+    oracle: Oracle,
     state_ticks: [u64; 5],
     pinned_hd: u64,
     pinned_eq: u64,
@@ -320,6 +343,8 @@ pub struct Sim {
     pub arb: Arbitrator,
     pub t: u32,
     acc: Acc,
+    // Ground truth by invader and represented tick, independent of emitted frames.
+    truth: Vec<Vec<(i32, i32, u16)>>,
     pub timeline: Vec<Vec<u8>>,
     pub fault_strip: Vec<Vec<Option<FaultKind>>>,
     want: Vec<Option<(u8, u32)>>,
@@ -340,6 +365,7 @@ impl Sim {
         let nb = cfg.bearers.len();
         Sim {
             timeline: vec![Vec::new(); n],
+            truth: vec![Vec::new(); n],
             fault_strip: vec![Vec::new(); nb],
             want: vec![None; n],
             last_cmd: vec![None; n],
@@ -513,9 +539,24 @@ impl Sim {
                 self.acc.fresh += 1;
             }
             self.acc.samples += 1;
-            if s.have_state {
-                self.acc.err_sum += (self.invaders[i].pos - s.pos).unsigned_abs() as u64;
+            let inv = &self.invaders[i];
+            self.truth[i].push((inv.pos, inv.vel, inv.origin));
+            let row = if !s.have_state {
+                &mut self.acc.oracle.no_estimate
+            } else {
+                self.acc.err_sum += (inv.pos - s.pos).unsigned_abs() as u64;
                 self.acc.err_n += 1;
+                if self.truth[i][s.state_ts as usize] == (s.pos, i32::from(s.vel), s.origin) {
+                    &mut self.acc.oracle.correct
+                } else {
+                    &mut self.acc.oracle.incorrect
+                }
+            };
+            // Availability requires applied state within the freshness threshold, not truth agreement.
+            if s.have_state && t - s.state_ts <= self.cfg.fresh_threshold {
+                row.available += 1;
+            } else {
+                row.unavailable += 1;
             }
         }
         for (b, act) in actives.iter().enumerate() {
@@ -538,6 +579,7 @@ impl Sim {
             blocks_invalidated: c.blocks_invalidated,
             integrity_faults: c.integrity_faults,
             epoch_transitions: c.epoch_transitions,
+            oracle: a.oracle,
             state_ticks: a.state_ticks,
             frames_sent: self.bearers.iter().map(|b| b.stats.sent).sum(),
             frames_delivered: self.bearers.iter().map(|b| b.stats.delivered).sum(),

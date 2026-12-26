@@ -766,7 +766,38 @@ fn end_to_end_everything_recovers_once_faults_stop() {
         }
         assert_eq!(m.gaps_opened, m.gaps_healed, "case {case} seed {seed}: unhealed gaps");
         assert_eq!(m.heal_rate_pm, 1000);
+        let o = m.oracle;
+        let samples: u64 = [o.correct, o.incorrect, o.no_estimate].iter().map(|r| r.available + r.unavailable).sum();
+        assert_eq!(samples, u64::from(m.ticks) * u64::from(m.invaders));
     });
+}
+
+#[test]
+fn wrong_but_delivered_estimates_are_incorrect_and_available() {
+    let mut cfg = SimConfig::new(1);
+    cfg.invaders = 1;
+    cfg.ticks = 10;
+    cfg.routes = vec![vec![false; cfg.bearers.len()]];
+    cfg.bearers[0].base_loss_pct = 0;
+    cfg.bearers[0].latency = 0;
+    let keys = KeyTable::new(cfg.seed);
+    let mut sim = sim::Sim::new(cfg, Schedule::default());
+    while !sim.done() {
+        let t = sim.t;
+        // Replace normal traffic with valid snapshots far outside the flight path.
+        let mut frame = snap(t + 1, t == 0, 30000, t);
+        frame.epoch = sim.invaders[0].epoch;
+        sim.bearers[0].send(t, keys.encode(&frame), &[], &keys);
+        sim.step();
+        assert_eq!(sim.arb.streams[0].state_ts, t);
+        assert_eq!(sim.arb.streams[0].pos, 30000);
+    }
+    let m = sim.metrics();
+    assert_eq!(m.frames_delivered, 10);
+    assert_eq!(m.oracle.incorrect.available, 10);
+    assert_eq!(m.oracle.incorrect.unavailable, 0);
+    assert_eq!(m.oracle.no_estimate, Default::default());
+    assert_eq!(m.oracle.correct, Default::default());
 }
 
 #[test]
@@ -783,6 +814,10 @@ fn total_outage_has_no_position_observations() {
     assert_eq!(m.frames_delivered, 0);
     assert_eq!(m.frames_in, 0);
     assert_eq!(m.mean_pos_error_x100, None);
+    assert_eq!(m.oracle.no_estimate.unavailable, 3600);
+    assert_eq!(m.oracle.no_estimate.available, 0);
+    assert_eq!(m.oracle.correct, Default::default());
+    assert_eq!(m.oracle.incorrect, Default::default());
 }
 
 #[test]
@@ -794,6 +829,7 @@ fn measured_zero_position_error_is_available() {
     cfg.bearers[0].base_loss_pct = 0;
     let m = sim::run(cfg, Schedule::default()).metrics;
     assert_eq!(m.mean_pos_error_x100, Some(0));
+    assert_eq!(m.oracle.correct.available, u64::from(m.invaders));
     assert!(m.render().contains("mean_pos_error          0.00\n"));
 }
 
@@ -817,4 +853,11 @@ fn position_error_counts_only_ticks_with_state_even_when_reception_stops() {
     }
     assert_eq!(sim.timeline[0].last(), Some(&sim::TL_PIN_HARD));
     assert_eq!(sim.metrics().mean_pos_error_x100, Some(sum * 100 / 59));
+    // The position differs from current truth but is correct at its represented tick (0).
+    assert!(sum > 0);
+    let o = sim.metrics().oracle;
+    assert_eq!(o.no_estimate.unavailable, 1);
+    assert_eq!(o.correct.available, 12);
+    assert_eq!(o.correct.unavailable, 47);
+    assert_eq!(o.incorrect, Default::default());
 }
