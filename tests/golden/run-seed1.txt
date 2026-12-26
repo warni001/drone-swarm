@@ -52,5 +52,4 @@ frames_sent             7695
 frames_delivered        7086
 silent_drops            848
 dups_merged             2802
-score                   9228 / 10000  grade S
 log_hash                ac82766e  (382 events)

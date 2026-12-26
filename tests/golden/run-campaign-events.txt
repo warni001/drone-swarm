@@ -378,5 +378,4 @@ frames_sent             7677
 frames_delivered        6583
 silent_drops            372
 dups_merged             2792
-score                   9311 / 10000  grade S
 log_hash                0aeec000  (325 events)

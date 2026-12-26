@@ -1,25 +1,18 @@
 import type { GameApi } from '../game/useGame';
-import { grade, pct1 } from '../sim/sim';
+import { dec, pct1 } from '../sim/sim';
 import { Btn } from './ui';
 
 export function ResultModal({ g, onClose, onNext }: { g: GameApi; onClose: () => void; onNext: () => void }) {
   const m = g.sim.metrics();
   const v = g.verification;
-  const gr = grade(m.score);
   const hex = (n: number) => n.toString(16).padStart(8, '0');
   const sandbox = g.setup.mode === 'sandbox' && g.sim.inputs.length === 0 && g.sim.cfg.autoOperator;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
       <div className="fade-in w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
-        <div className="flex items-start justify-between">
-          <div>
-            <div className="text-[11px] uppercase tracking-[0.2em] text-slate-500">Mission complete · seed {g.setup.seed}</div>
-            <div className="mt-1 font-mono text-5xl font-bold text-white">
-              {m.score}
-              <span className="ml-1 text-base font-normal text-slate-500">/ 10000</span>
-            </div>
-          </div>
-          <div className="font-mono text-7xl font-black text-cyan-300">{gr}</div>
+        <div className="text-[11px] uppercase tracking-[0.2em] text-slate-500">Mission complete · seed {g.setup.seed}</div>
+        <div className="mt-2 text-sm text-slate-300">
+          Mean position error: <span className="font-mono text-white">{dec(m.meanPosErrorX100, 100)}</span>
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
