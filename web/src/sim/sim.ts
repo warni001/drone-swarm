@@ -168,26 +168,19 @@ export interface Metrics {
   epochTransitions: number;
   freshPm: number;
   meanStalenessX100: number;
-  meanPosErrorX100: number;
+  meanPosErrorX100: number | null;
   stateTicks: number[];
   framesSent: number;
   framesDelivered: number;
   framesIn: number;
   silentDrops: number;
   dupsMerged: number;
-  score: number;
 }
 
 const pm = (num: number, den: number, empty: number) => (den === 0 ? empty : Math.floor((num * 1000) / den));
 
-export function grade(score: number): string {
-  if (score >= 9000) return 'S';
-  if (score >= 8000) return 'A';
-  if (score >= 7000) return 'B';
-  if (score >= 5500) return 'C';
-  if (score >= 4000) return 'D';
-  return 'F';
-}
+export const dec = (v: number | null, d: number) =>
+  v === null ? 'unavailable' : `${Math.floor(v / d)}.${String(v % d).padStart(String(d).length - 1, '0')}`;
 
 export const pct1 = (v: number) => `${Math.floor(v / 10)}.${v % 10}%`;
 
@@ -427,14 +420,13 @@ export class Sim {
       epochTransitions: c.epochTransitions,
       freshPm,
       meanStalenessX100: a.samples === 0 ? 0 : Math.floor((a.staleSum * 100) / a.samples),
-      meanPosErrorX100: a.errN === 0 ? 0 : Math.floor((a.errSum * 100) / a.errN),
+      meanPosErrorX100: a.errN === 0 ? null : Math.floor((a.errSum * 100) / a.errN),
       stateTicks: [...a.stateTicks],
       framesSent: this.bearers.reduce((s, b) => s + b.stats.sent, 0),
       framesDelivered: this.bearers.reduce((s, b) => s + b.stats.delivered, 0),
       framesIn: c.framesIn,
       silentDrops: c.silentDrops,
       dupsMerged: c.dupsMerged,
-      score: Math.floor((450 * freshPm + 300 * healRatePm + 250 * (1000 - pinnedPm)) / 100),
     };
   }
 

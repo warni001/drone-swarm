@@ -204,14 +204,14 @@ pub struct Metrics {
     pub epoch_transitions: u64,
     pub fresh_pm: u64,
     pub mean_staleness_x100: u64,
-    pub mean_pos_error_x100: u64,
+    /// Mean absolute error over stream-ticks with state; None until the first observation.
+    pub mean_pos_error_x100: Option<u64>,
     pub state_ticks: [u64; 5],
     pub frames_sent: u64,
     pub frames_delivered: u64,
     pub frames_in: u64,
     pub silent_drops: u64,
     pub dups_merged: u64,
-    pub score: u64,
 }
 
 fn pm(num: u64, den: u64, empty: u64) -> u64 {
@@ -223,17 +223,6 @@ fn pct1(v: u64) -> String {
 }
 
 impl Metrics {
-    pub fn grade(&self) -> &'static str {
-        match self.score {
-            s if s >= 9000 => "S",
-            s if s >= 8000 => "A",
-            s if s >= 7000 => "B",
-            s if s >= 5500 => "C",
-            s if s >= 4000 => "D",
-            _ => "F",
-        }
-    }
-
     pub fn render(&self) -> String {
         let mut o = String::new();
         let mut kv = |k: &str, v: String| o.push_str(&format!("{k:<24}{v}\n"));
@@ -253,7 +242,13 @@ impl Metrics {
         kv("epoch_transitions", self.epoch_transitions.to_string());
         kv("freshness", pct1(self.fresh_pm));
         kv("mean_staleness_ticks", format!("{}.{:02}", self.mean_staleness_x100 / 100, self.mean_staleness_x100 % 100));
-        kv("mean_pos_error", format!("{}.{:02}", self.mean_pos_error_x100 / 100, self.mean_pos_error_x100 % 100));
+        kv(
+            "mean_pos_error",
+            match self.mean_pos_error_x100 {
+                Some(v) => format!("{}.{:02}", v / 100, v % 100),
+                None => "unavailable".into(),
+            },
+        );
         kv(
             "state_ticks",
             format!(
@@ -268,7 +263,6 @@ impl Metrics {
         kv("frames_delivered", self.frames_delivered.to_string());
         kv("silent_drops", self.silent_drops.to_string());
         kv("dups_merged", self.dups_merged.to_string());
-        kv("score", format!("{} / 10000  grade {}", self.score, self.grade()));
         o
     }
 }
@@ -557,9 +551,7 @@ impl Sim {
         m.mean_heal_ticks_x10 = (c.heal_ticks * 10).checked_div(c.gaps_healed).unwrap_or(0);
         m.fresh_pm = pm(a.fresh, a.samples, 0);
         m.mean_staleness_x100 = (a.stale_sum * 100).checked_div(a.samples).unwrap_or(0);
-        m.mean_pos_error_x100 = (a.err_sum * 100).checked_div(a.err_n).unwrap_or(0);
-        // score: 45% freshness, 30% gap healing, 25% (1 - pinned fraction); out of 10000
-        m.score = (450 * m.fresh_pm + 300 * m.heal_rate_pm + 250 * (1000 - m.pinned_pm)) / 100;
+        m.mean_pos_error_x100 = (a.err_sum * 100).checked_div(a.err_n);
         m
     }
 

@@ -1,0 +1,24 @@
+METRICS
+ticks                   600
+invaders                6
+lor_events              0
+pinned_duration_ticks   0
+  hard_down             0
+  equivocation          0
+pinned_fraction         0.0%
+gaps_opened             0
+gaps_healed             0
+heal_rate               100.0%
+mean_heal_ticks         0.0
+blocks_invalidated      0
+integrity_faults        0
+epoch_transitions       0
+freshness               0.0%
+mean_staleness_ticks    100.00
+mean_pos_error          unavailable
+state_ticks             tracking=0 degraded=0 pinned=0 resync=3600
+frames_sent             8451
+frames_delivered        0
+silent_drops            0
+dups_merged             0
+log_hash                5c2c0442  (297 events)

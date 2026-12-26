@@ -52,5 +52,4 @@ frames_sent             7569
 frames_delivered        7401
 silent_drops            1
 dups_merged             3491
-score                   9991 / 10000  grade S
 log_hash                6140716c  (30 events)

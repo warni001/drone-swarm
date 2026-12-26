@@ -16,7 +16,7 @@
 //! * [`wire`]        – 34-byte big-endian frame codec + simulated auth tag
 //! * [`fault`]       – bearers, fault kinds, fault schedule (parse / generate)
 //! * [`arbitrator`]  – per-stream state machine TRACKING/DEGRADED/PINNED/RESYNC
-//! * [`sim`]         – invaders, scenario runner, metrics, score
+//! * [`sim`]         – invaders, scenario runner, metrics
 //! * [`timeline`]    – terminal timeline renderer
 #![forbid(unsafe_code)]
 
