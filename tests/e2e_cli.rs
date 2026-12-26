@@ -105,6 +105,14 @@ fn golden_run_no_faults() {
 }
 
 #[test]
+fn golden_run_total_outage() {
+    check_golden(
+        "run-total-outage.txt",
+        &["run", "--faults", "examples/total-outage.faults", "--no-timeline"],
+    );
+}
+
+#[test]
 fn golden_gen_seed7() {
     check_golden("gen-seed7.txt", &["gen", "--seed", "7", "--intensity", "2"]);
 }

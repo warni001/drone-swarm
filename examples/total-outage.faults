@@ -1,0 +1,4 @@
+# All bearers down from startup for the default 600-tick run.
+fault 0..600 0 blackhole
+fault 0..600 1 blackhole
+fault 0..600 2 blackhole

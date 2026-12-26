@@ -6,7 +6,7 @@
 //! uniform silent drop.
 
 use ibrief::arbitrator::{ArbConfig, Arbitrator, EventKind, PinCause, StreamState};
-use ibrief::fault::{FaultKind, Schedule};
+use ibrief::fault::Schedule;
 use ibrief::rng::Rng;
 use ibrief::sim::{self, SimConfig};
 use ibrief::wire::{Frame, FrameType, KeyTable, Marker, WireError, FRAME_LEN};
@@ -770,15 +770,45 @@ fn end_to_end_everything_recovers_once_faults_stop() {
 }
 
 #[test]
-fn fault_kinds_all_fire_and_blackhole_is_total() {
-    // blackhole on every bearer for the whole run: nothing may be delivered
-    let mut cfg = SimConfig::new(3);
-    cfg.ticks = 100;
-    let mut sch = Schedule::default();
-    for b in 0..3 {
-        sch.faults.push(ibrief::fault::Fault { start: 0, end: 100, bearer: b, kind: FaultKind::Blackhole });
+fn total_outage_has_no_position_observations() {
+    let sch = Schedule::parse(include_str!("../examples/total-outage.faults")).unwrap();
+    let m = sim::run(SimConfig::new(1), sch).metrics;
+    assert!(m.ticks > 0 && m.frames_sent > 0);
+    assert_eq!(m.frames_delivered, 0);
+    assert_eq!(m.frames_in, 0);
+    assert_eq!(m.mean_pos_error_x100, None);
+}
+
+#[test]
+fn measured_zero_position_error_is_available() {
+    // Deliver the startup snapshots on the very tick they describe.
+    let mut cfg = SimConfig::new(1);
+    cfg.ticks = 1;
+    cfg.bearers[0].latency = 0;
+    cfg.bearers[0].base_loss_pct = 0;
+    let m = sim::run(cfg, Schedule::default()).metrics;
+    assert_eq!(m.mean_pos_error_x100, Some(0));
+    assert!(m.render().contains("mean_pos_error          0.00\n"));
+}
+
+#[test]
+fn position_error_counts_only_ticks_with_state_even_when_reception_stops() {
+    let mut cfg = SimConfig::new(1);
+    cfg.ticks = 60;
+    cfg.invaders = 1;
+    cfg.bearers.truncate(1);
+    cfg.bearers[0].base_loss_pct = 0;
+    cfg.reset_routes();
+    let mut sim = sim::Sim::new(cfg, Schedule::parse("fault 2..60 0 blackhole").unwrap());
+    sim.step(); // startup snapshot is still in flight
+    assert_eq!(sim.metrics().mean_pos_error_x100, None);
+
+    // The snapshot arrives on tick 1 and remains the last known position through hard down.
+    let mut sum = 0u64;
+    while !sim.done() {
+        sim.step();
+        sum += u64::from(sim.invaders[0].pos.abs_diff(sim.arb.streams[0].pos));
     }
-    let rep = sim::run(cfg, sch);
-    assert_eq!(rep.metrics.frames_delivered, 0);
-    assert_eq!(rep.metrics.frames_in, 0);
+    assert_eq!(sim.timeline[0].last(), Some(&sim::TL_PIN_HARD));
+    assert_eq!(sim.metrics().mean_pos_error_x100, Some(sum * 100 / 59));
 }

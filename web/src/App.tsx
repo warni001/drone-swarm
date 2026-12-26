@@ -114,7 +114,7 @@ export default function App() {
                 <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">Mission brief</div>
                 Six space invaders stream telemetry over three unreliable radio bearers. A seeded fault injector drops, delays, duplicates, reorders, throttles, corrupts and blackholes frames — and one
                 bearer will even forge twin frames. The arbitrator merges everything into one clean state per invader. <b className="text-slate-100">Your job:</b> route invaders around the{' '}
-                <b className="text-slate-100">threat forecast</b>, request snapshots to heal gaps, resync integrity pins, and tune hysteresis. Score = state freshness + gap healing + time not pinned.
+                <b className="text-slate-100">threat forecast</b>, request snapshots to heal gaps, resync integrity pins, and tune hysteresis.
                 Every run is replayed at the end to prove it is bit-identical.
               </div>
               <button onClick={() => setShowBrief(false)} className="shrink-0 text-xs text-slate-500 hover:text-slate-300">
