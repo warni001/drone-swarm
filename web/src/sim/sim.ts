@@ -151,7 +151,11 @@ export class Invader {
   }
 }
 
+type Availability = { available: number; unavailable: number };
+type Oracle = { correct: Availability; incorrect: Availability; noEstimate: Availability };
+
 export interface Metrics {
+  oracle: Oracle;
   ticks: number;
   invaders: number;
   lorEvents: number;
@@ -228,6 +232,12 @@ export class Sim {
   faultStrip: (FaultKind | null)[][];
   /** per-tick truth / arbitrated position, for charts */
   truthHist: number[][];
+  private truthMotion: { vel: number; origin: number }[][];
+  private oracle: Oracle = {
+    correct: { available: 0, unavailable: 0 },
+    incorrect: { available: 0, unavailable: 0 },
+    noEstimate: { available: 0, unavailable: 0 },
+  };
   stateHist: (number | null)[][];
   private want: ({ kind: number; since: number } | null)[];
   private lastCmd: (number | null)[];
@@ -248,6 +258,7 @@ export class Sim {
     this.timeline = Array.from({ length: cfg.invaders }, () => []);
     this.faultStrip = Array.from({ length: cfg.bearers.length }, () => []);
     this.truthHist = Array.from({ length: cfg.invaders }, () => []);
+    this.truthMotion = Array.from({ length: cfg.invaders }, () => []);
     this.stateHist = Array.from({ length: cfg.invaders }, () => []);
     this.want = new Array(cfg.invaders).fill(null);
     this.lastCmd = new Array(cfg.invaders).fill(null);
@@ -382,11 +393,19 @@ export class Sim {
       this.acc.staleSum += stale;
       if (stale <= this.cfg.freshThreshold) this.acc.fresh++;
       this.acc.samples++;
+      const { pos, vel, origin } = this.invaders[i];
+      this.truthHist[i].push(pos);
+      this.truthMotion[i].push({ vel, origin });
+      let row = this.oracle.noEstimate;
       if (s.haveState) {
-        this.acc.errSum += Math.abs(this.invaders[i].pos - s.pos);
+        this.acc.errSum += Math.abs(pos - s.pos);
         this.acc.errN++;
+        const truth = this.truthMotion[i][s.stateTs];
+        const correct = this.truthHist[i][s.stateTs] === s.pos && truth.vel === s.vel && truth.origin === s.origin;
+        row = correct ? this.oracle.correct : this.oracle.incorrect;
       }
-      this.truthHist[i].push(this.invaders[i].pos);
+      if (s.haveState && t - s.stateTs <= this.cfg.freshThreshold) row.available++;
+      else row.unavailable++;
       this.stateHist[i].push(s.haveState ? s.pos : null);
     });
     actives.forEach((act, b) => {
@@ -421,6 +440,11 @@ export class Sim {
       freshPm,
       meanStalenessX100: a.samples === 0 ? 0 : Math.floor((a.staleSum * 100) / a.samples),
       meanPosErrorX100: a.errN === 0 ? null : Math.floor((a.errSum * 100) / a.errN),
+      oracle: {
+        correct: { ...this.oracle.correct },
+        incorrect: { ...this.oracle.incorrect },
+        noEstimate: { ...this.oracle.noEstimate },
+      },
       stateTicks: [...a.stateTicks],
       framesSent: this.bearers.reduce((s, b) => s + b.stats.sent, 0),
       framesDelivered: this.bearers.reduce((s, b) => s + b.stats.delivered, 0),

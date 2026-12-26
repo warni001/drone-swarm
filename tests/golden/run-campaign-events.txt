@@ -373,6 +373,10 @@ epoch_transitions       1
 freshness               89.7%
 mean_staleness_ticks    6.54
 mean_pos_error          112.42
+oracle_invader_ticks       available   unavailable
+  correct                       3231           363
+  incorrect                        0             0
+  no_estimate                      0             6
 state_ticks             tracking=2988 degraded=202 pinned=325 resync=85
 frames_sent             7677
 frames_delivered        6583
